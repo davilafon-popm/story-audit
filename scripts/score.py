@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Deterministic scoring, repeatability and effectiveness for story audits.
+
+See reference/scoring.md and reference/audit-record.md.
+
+Usage:
+  python -I score.py RECORD.json [...]          score each audit record
+  python -I score.py --compare A.json B.json    repeatability between two runs of a story
+  python -I score.py --summary FOLDER           effectiveness over the latest record of each story
+"""
+import json
+import pathlib
+import sys
+
+DEFAULT_WEIGHTS = {"blocks": 25, "fix": 8, "suggestion": 2}
+SEVERITY_ORDER = {"suggestion": 0, "fix": 1, "blocks": 2}
+CONFIDENCES = {"high", "medium", "low"}
+QA_WEIGHT = {"story-gap": 1.0, "rule-not-cited": 0.5}
+QA_CATEGORIES = {"story-gap", "rule-not-cited", "development", "environment", "design",
+                 "out-of-story-scope", "content-data", "unclassified"}
+MIN_CRITERIA = 5
+
+
+def _counted(findings):
+    """Findings that count: known severity, not low confidence, not rejected."""
+    out, to_check, rejected = [], [], 0
+    for f in findings:
+        sev, conf = f.get("severity"), f.get("confidence", "high")
+        if sev not in SEVERITY_ORDER:
+            raise ValueError(f"finding {f.get('id')}: unknown severity {sev!r}")
+        if conf not in CONFIDENCES:
+            raise ValueError(f"finding {f.get('id')}: unknown confidence {conf!r}")
+        if f.get("decision") == "rejected":
+            rejected += 1
+        elif conf == "low":
+            to_check.append(f.get("id"))
+        else:
+            out.append(f)
+    return out, to_check, rejected
+
+
+def score(record):
+    weights = {**DEFAULT_WEIGHTS, **(record.get("weights") or {})}
+    counted, to_check, rejected = _counted(record.get("findings", []))
+    causes = {}
+    for i, f in enumerate(counted):
+        key = f.get("root_cause") or f"_{f.get('id', i)}"
+        if key not in causes or SEVERITY_ORDER[f["severity"]] > SEVERITY_ORDER[causes[key]]:
+            causes[key] = f["severity"]
+    counts = {s: sum(1 for v in causes.values() if v == s) for s in DEFAULT_WEIGHTS}
+    penalty = sum(weights[s] * n for s, n in counts.items())
+    criteria = max(int(record.get("criteria_count") or 0), MIN_CRITERIA)
+    value = max(0, round(100 - 10 * penalty / criteria))
+    return {
+        "story": record.get("story"),
+        "score": value,
+        "passes": counts["blocks"] == 0,
+        "root_causes": counts,
+        "findings_counted": len(counted),
+        "to_check": to_check,
+        "rejected": rejected,
+    }
+
+
+def _keys(record, severity=None):
+    keys = set()
+    for f in record.get("findings", []):
+        if f.get("decision") == "rejected" or f.get("confidence") == "low":
+            continue
+        if severity and f.get("severity") != severity:
+            continue
+        crit = ",".join(sorted(str(f.get("criterion", "")).replace(" ", "").split(",")))
+        keys.add((f.get("check"), crit))
+    return keys
+
+
+def _jaccard(a, b):
+    return 1.0 if not a and not b else len(a & b) / len(a | b)
+
+
+def compare(a, b):
+    qa_a = {(q["qa_item"], q["point"]): q["category"] for q in a.get("qa", [])}
+    qa_b = {(q["qa_item"], q["point"]): q["category"] for q in b.get("qa", [])}
+    common = set(qa_a) & set(qa_b)
+    agree = sum(1 for k in common if qa_a[k] == qa_b[k])
+    return {
+        "story": a.get("story"),
+        "blocking_agreement": round(_jaccard(_keys(a, "blocks"), _keys(b, "blocks")), 2),
+        "all_findings_agreement": round(_jaccard(_keys(a), _keys(b)), 2),
+        "qa_agreement": round(agree / len(common), 2) if common else None,
+        "qa_disagreements": sorted(f"{k[0]}#{k[1]}: {qa_a[k]} vs {qa_b[k]}" for k in common if qa_a[k] != qa_b[k]),
+    }
+
+
+def summary(folder):
+    latest = {}
+    for p in sorted(pathlib.Path(folder).rglob("*.json")):
+        rec = json.loads(p.read_text(encoding="utf-8"))
+        if "story" in rec and "findings" in rec:
+            latest[rec["story"]] = rec  # sorted paths: later runs overwrite earlier ones
+    stories = list(latest.values())
+    scores = [score(r) for r in stories]
+    qa = [q for r in stories for q in r.get("qa", []) if q.get("category") != "unclassified"]
+    for q in qa:
+        if q.get("category") not in QA_CATEGORIES:
+            raise ValueError(f"unknown QA category {q.get('category')!r}")
+    decided = [f for r in stories for f in r.get("findings", []) if f.get("decision") in ("accepted", "rejected")]
+    return {
+        "stories": len(stories),
+        "passing": sum(1 for s in scores if s["passes"]),
+        "mean_score": round(sum(s["score"] for s in scores) / len(scores), 1) if scores else None,
+        "qa_points": len(qa),
+        "qa_due_to_stories": round(sum(QA_WEIGHT.get(q["category"], 0) for q in qa) / len(qa), 2) if qa else None,
+        "open_blocking": sum(s["root_causes"]["blocks"] for s in scores),
+        "acceptance_rate": round(sum(1 for f in decided if f["decision"] == "accepted") / len(decided), 2) if decided else None,
+    }
+
+
+def _load(p):
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def main(argv):
+    if not argv:
+        sys.exit(__doc__)
+    if argv[0] == "--compare" and len(argv) == 3:
+        print(json.dumps(compare(_load(argv[1]), _load(argv[2])), ensure_ascii=False))
+    elif argv[0] == "--summary" and len(argv) == 2:
+        print(json.dumps(summary(argv[1]), ensure_ascii=False))
+    else:
+        for p in argv:
+            print(json.dumps(score(_load(p)), ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

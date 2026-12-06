@@ -1,0 +1,20 @@
+{
+  "name": "story-audit",
+  "version": "0.2.0",
+  "description": "Audits the precision and effectiveness of user stories at three levels — a single story, a feature split across stories and sprints in one channel, and the same feature across channels (mobile and web) — against a shared check catalog with stable IDs. Attributes every QA point to one cause, keeps a QA ledger, scores with a fixed formula, and keeps audit records for repeatability and trends. Findings go to a shared registry the story writer reads next time. Works alone or with story-forge.",
+  "author": {
+    "name": "David Dávila"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "user stories",
+    "audit",
+    "acceptance criteria",
+    "requirements quality",
+    "consistency",
+    "traceability",
+    "product owner",
+    "jira",
+    "confluence"
+  ]
+}

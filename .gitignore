@@ -1,0 +1,14 @@
+# Real team profiles and audit records never go to the repository
+*.profile.yaml
+auditorias/
+audit-records/
+*.jsonl
+.sanitize-denylist
+
+# Python / OS
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env

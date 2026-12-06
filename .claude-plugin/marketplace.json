@@ -1,0 +1,17 @@
+{
+  "name": "story-audit",
+  "owner": {
+    "name": "David Dávila"
+  },
+  "metadata": {
+    "description": "Audit user stories for precision and consistency — one story, a feature across sprints in one channel, and mobile vs web — with a shared check catalog, QA attribution, fixed-formula scores and a findings registry that the story writer reads next time. Works alone or with story-forge."
+  },
+  "plugins": [
+    {
+      "name": "story-audit",
+      "source": "./",
+      "description": "Audit user stories at three levels (story, feature across sprints in one channel, mobile vs web), score them with a fixed formula, attribute QA findings, keep a QA ledger and audit records, and feed a findings registry that the story writer reads next time.",
+      "version": "0.2.0"
+    }
+  ]
+}

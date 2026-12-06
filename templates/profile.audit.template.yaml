@@ -1,0 +1,80 @@
+# story-audit team profile (minimal)
+# ---------------------------------------------------------------------------
+# Use this only if you do not use story-forge. With story-forge, add the
+# `channels`, `findings`, `tracker.qa` and `audit` sections to your existing
+# story-forge.profile.yaml instead: both plugins read the same file.
+#
+# Save it as story-forge.profile.yaml (or <company>.profile.yaml) in your
+# working folder. Never commit a real profile to a public repository.
+# ---------------------------------------------------------------------------
+
+story:
+  language: es                    # report language
+  criteria_style: gherkin
+  ai_mentions_allowed: false
+
+markets:
+  - id: main
+    name: "Main market"
+    detect_by:
+      tracker_projects: [ABC]
+
+    tracker:
+      tool: jira
+      site: "your-site.atlassian.net"
+      connector: "Atlassian"
+      projects: { default: ABC }
+      story_type: Story
+      epic_type: Epic
+      qa:                         # optional: how QA reviews and bugs are recognized
+        review_types: []          # e.g. ["QA review"]
+        review_title_pattern: ""  # e.g. "QA review:"
+        bug_types: [Bug]
+        link_type: ""             # e.g. "Blocks" (review → story)
+
+    channels:
+      - id: mobile
+        detect_by: { component: "", title_prefix: "" }
+        design_file: ""
+      - id: web
+        detect_by: { component: "", title_prefix: "" }
+        design_file: ""
+
+    knowledge_base:
+      storage: wiki               # wiki | repo
+      writing_rules: ""
+      standard_behaviors: ""
+      accepted_differences: ""    # page/section listing accepted mobile ↔ web differences
+
+    findings:
+      storage: wiki               # wiki | repo | local
+      location: ""                # page id/URL or path to the registry file
+
+    data:
+      support_phone: ""
+      id_document: ""
+      currencies: []
+
+governance:
+  kb_changes: po
+  approver: ""
+
+audit:
+  mode: shadow                    # shadow = records and reports only, nothing written to wiki/registry/tracker | active
+  weights: { blocks: 25, fix: 8, suggestion: 2 }
+  thresholds: { criteria_per_story: 20, lines_per_then: 8 }
+  promote_after: 3                # repeats before a lesson is proposed as a rule
+  records:
+    location: ""                  # folder for audit records (reference/audit-record.md)
+  qa_ledger: ""                   # JSON Lines file with every QA point seen (skills/sa-qa)
+  reports:
+    storage: wiki                 # wiki | repo | local
+    location: ""                  # parent page or folder for published audit reports (active mode)
+
+agents:
+  enabled: true
+  routing:
+    audit_collector: haiku
+    story_auditor: opus
+    story_auditor_batch: sonnet   # level-1 batches inside a feature audit
+    qa_classifier: haiku
