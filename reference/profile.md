@@ -24,6 +24,7 @@ A real profile holds sites, project keys and page ids: it is private and is neve
 | `markets[].channels` | How to tell mobile and web stories apart, and each channel's design file |
 | `markets[].knowledge_base` | Writing rules, standard behaviors and the accepted-differences table |
 | `markets[].findings` | Findings registry storage and location |
+| `markets[].learning.brief` | The ecosystem's learning brief that writers read first (`reference/ecosystem.md`) |
 | `markets[].data` | Market facts checked in the stories |
 | `governance` | Who approves lessons and rules |
 | `audit` | Mode (shadow/active), weights, thresholds, promotion threshold, records, QA ledger and report locations |

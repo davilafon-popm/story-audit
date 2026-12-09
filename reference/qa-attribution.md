@@ -1,6 +1,6 @@
 # QA attribution
 
-Each point of a QA review and each bug gets exactly ONE category. Only the `qa-classifier` subagent (or the main conversation when there is no Agent tool) attributes QA points; the `story-auditor` never does, so a run cannot produce two verdicts for the same point.
+Each point of a QA review and each bug gets exactly ONE category, plus one defect code of `reference/ecosystem.md` (none for `out-of-story-scope` and `unclassified`). Only the `qa-classifier` subagent (or the main conversation when there is no Agent tool) attributes QA points; the `story-auditor` never does, so a run cannot produce two verdicts for the same point.
 
 ## Categories
 
@@ -27,7 +27,7 @@ If `content-data` applies but the story does NOT say where the text comes from, 
 ## Output (per point)
 
 ```json
-{"qa_item": "ABC-512", "point": 1, "story": "ABC-480", "category": "rule-not-cited",
+{"qa_item": "ABC-512", "point": 1, "story": "ABC-480", "category": "rule-not-cited", "defect_type": "S-RULE",
  "evidence": "QA: '…' / story: no language rule cited (rule 'Language' active)",
  "confidence": "medium", "check": "Q-20"}
 ```

@@ -16,7 +16,8 @@ You classify; you do not fix.
 - Use the categories, evidence rules and output format of `reference/qa-attribution.md` — exactly one category per point.
 - When an active rule covers the behavior and the story does not cite it, the category is `rule-not-cited`, not `development` nor `story-gap`.
 - When QA expected something the story leaves out of scope, the category is `out-of-story-scope`.
+- Also give each point one defect code from the taxonomy of `reference/ecosystem.md` (`defect_type`), consistent with the category: `development` → `D-*`, `story-gap` and `rule-not-cited` → `S-*`, `environment` and `content-data` → `E-*`; none for `out-of-story-scope` and `unclassified`.
 - Labels from QA or developers are evidence, not verdicts.
 - Confidence as defined in `reference/check-catalog.md`.
 
-**Output:** a JSON list in the format of `reference/qa-attribution.md`, then a table | QA item | Point | Category | Evidence | Check | Confidence |, then "Missing checks".
+**Output:** a JSON list in the format of `reference/qa-attribution.md`, then a table | QA item | Point | Category | Defect code | Evidence | Check | Confidence |, then "Missing checks".

@@ -1,8 +1,8 @@
 # Findings registry format (v1)
 
-> This file is shared, word for word, by story-forge and story-audit (`reference/findings-format.md` in each plugin). Each repository (story-forge and story-audit) checks that its copy matches the other one (`tools/check_shared_contracts.py`, run in CI). Change both or neither.
+> This file is shared, word for word, by story-forge, story-audit and story-verify (`reference/findings-format.md` in each plugin). Each repository checks that its copy matches the others (`tools/check_shared_contracts.py`, run in CI). Change every copy or none.
 
-The findings registry is the memory that connects auditing and writing. Audits, sprint retros and the Product Owner's own corrections add **candidate** lessons; the Product Owner approves them; writers read the **approved** lessons that apply before drafting the next story. A lesson that repeats is promoted to a rule of the market's knowledge base.
+The findings registry is the memory that connects auditing, verifying and writing (see `reference/ecosystem.md`). Audits, verifications, sprint retros and the Product Owner's own corrections add **candidate** lessons; the Product Owner approves them; writers read the **approved** lessons that apply before drafting the next story. A lesson that repeats is promoted to a rule of the market's knowledge base.
 
 ## Where it lives
 
@@ -31,7 +31,7 @@ Never read or write another market's registry.
 | Applies when | Market · channel (`mobile`, `web`, `all`) · the situation, e.g. "the story shows accounts, products or aliases" |
 | Level | `story` · `feature` · `channels` |
 | Type | `syntactic` (format, structure) · `pragmatic` (ambiguity, gap, vague word) · `semantic` (contradiction, scope) · `market-data` · `channel` |
-| Source | `audit` · `qa-review` · `bug` · `po-correction` · `retro` |
+| Source | `audit` · `verify` · `qa-review` · `bug` · `po-correction` · `retro` |
 | Evidence | Ticket keys and the point or criterion, e.g. "ABC-512 point 1; ABC-515 point 2" |
 | Before / after | The text that failed and the corrected text, one short line each |
 | Repeats | How many times the same lesson has been seen |
@@ -48,7 +48,7 @@ Never read or write another market's registry.
 
 ## How writers use it
 
-Before drafting, the writer's source reader loads the `approved` rows whose **Applies when** matches the story's market, channel and situation, and passes them to the writer with the context package. The draft carries a short table "Previous findings applied" (lesson code → criterion where it was handled); this table is part of the draft for the Product Owner and is not published to the tracker. The lint step checks that every applicable approved lesson is handled.
+Before drafting, the writer reads the market's learning brief (`reference/ecosystem.md`) when it exists; otherwise the source reader loads the `approved` rows whose **Applies when** matches the story's market, channel and situation, and passes them to the writer with the context package. The draft carries a short table "Previous findings applied" (lesson code → criterion where it was handled); this table is part of the draft for the Product Owner and is not published to the tracker. The lint step checks that every applicable approved lesson is handled.
 
 ## Writing to the registry
 

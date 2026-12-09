@@ -49,6 +49,8 @@ markets:
     findings:
       storage: wiki               # wiki | repo | local
       location: ""                # page id/URL or path to the registry file
+    learning:
+      brief: ""                   # path of the learning brief writers read first (reference/ecosystem.md)
 
     data:
       support_phone: ""

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09
+
+The story ecosystem.
+
+- `reference/ecosystem.md` (shared word for word with story-forge and story-verify): scenarios, shared stores, one defect taxonomy with the safeguard each story must state, the learning brief and the handoffs.
+- `sa-qa` and `qa-classifier` give every QA point a defect code besides its category (`defect_type` in the ledger).
+- `sa-findings` accepts candidates from story-verify and refreshes the market's learning brief after every decision.
+- `reference/findings-format.md` is now shared by the three repositories; `tools/check_shared_contracts.py` compares every shared file with every repository that carries it. The validator checks the 500-character description limit.
+
 ## 0.2.0 — 2026-12-06 · own repository
 
 story-audit moves from the story-forge repository (`plugins/story-audit`) to this repository; the plugin itself is unchanged. The plugin is now the repository root, with its own marketplace. story-forge's marketplace keeps listing it from here.

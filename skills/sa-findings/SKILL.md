@@ -13,13 +13,16 @@ The format, lifecycle and rules are in `reference/findings-format.md`. The regis
 
 ## Operations
 
-**Add candidates** (from `sa-audit`, a retro, or a correction log). In shadow mode (`audit.mode`), only when the Product Owner asks to move specific candidates from the audit records to the registry.
+**Add candidates** (from `sa-audit`, story-verify's `sv-patterns`, a retro, or a correction log). In shadow mode (`audit.mode`), only when the Product Owner asks to move specific candidates from the audit records to the registry.
 1. Apply the genericity test; drop one-offs.
 2. Search the registry for the same lesson (same meaning, not same words). Repeat → add evidence, increase Repeats; new → append a `candidate` row with the next code.
 3. Show the Product Owner what was added before writing, in one table.
 
 **Review the inbox**
-List `candidate` rows with evidence and a recommendation (approve, reword, reject as one-off). Apply only the decisions the Product Owner gives in the conversation; write the date and reason in `Decision`.
+List `candidate` rows with evidence and a recommendation (approve, reword, reject as one-off). Apply only the decisions the Product Owner gives in the conversation; write the date and reason in `Decision`. Then **refresh the learning brief**.
+
+**Refresh the learning brief**
+Rebuild `markets[].learning.brief` with the format and rules of `reference/ecosystem.md`: approved lessons ("Do"), confirmed, reported or recurring defect patterns from story-verify's patterns registry when it exists ("Guard", with the safeguard the story must state), and the count of pending candidates. Run it after every approval, rejection, promotion or retirement, and whenever the user asks. Writers read this file first, so keep it short and current.
 
 **Promote**
 For `approved` rows with Repeats ≥ `audit.promote_after` (default 3), propose the rule text for the market's knowledge base (writing rule or standard behavior, in the page's format) and, when no check covers it, a new check for `reference/check-catalog.md` (next free ID) so the writer's lint and the audit both run it in their next versions. Apply to the knowledge base only with approval and following `governance`; then set the row to `rule` with the rule's name.

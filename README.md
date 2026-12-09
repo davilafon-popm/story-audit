@@ -1,6 +1,6 @@
 # story-audit
 
-[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (0.2.0) · Companion: [story-forge](https://github.com/davilafon-popm/story-forge)
+[Español](README.es.md) · License: [Apache 2.0](LICENSE) · Status: early release (0.3.0) · Companion: [story-forge](https://github.com/davilafon-popm/story-forge)
 
 Audits the precision and effectiveness of user stories, and feeds what it learns back into the next stories.
 
@@ -41,6 +41,10 @@ All checks have stable IDs (`reference/check-catalog.md`, Q-01 to Q-41) with the
 ## How it learns
 
 Audits, sprint retros and your own corrections add **candidate** lessons to a findings registry per market (`reference/findings-format.md`). You approve them. The story writer reads the approved lessons that apply before drafting, and the lint checks they were handled. A lesson seen three times is proposed as a rule of your knowledge base.
+
+## Part of the story ecosystem
+
+story-audit is one of three plugins that work alone and learn together — [story-forge](https://github.com/davilafon-popm/story-forge) writes, story-audit reviews, [story-verify](https://github.com/davilafon-popm/story-verify) checks the running app. Install only what your scenario needs. They share one profile, one defect taxonomy (every QA point gets a defect code), the findings registry and a small **learning brief** per market that the writer reads first. Details: [reference/ecosystem.md](reference/ecosystem.md).
 
 ## Works alone or with story-forge
 

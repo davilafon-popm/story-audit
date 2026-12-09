@@ -26,6 +26,11 @@ else:
 for name, data in (("marketplace.json", market), ("plugin.json", meta)):
     if not re.fullmatch(r"[a-z0-9-]+", data.get("name", "")):
         errors.append(f"{name}: name must be kebab-case")
+for name, text in (("plugin.json", meta.get("description", "")),
+                   ("marketplace.json metadata", (market.get("metadata") or {}).get("description", "")),
+                   *((f"marketplace.json {e['name']}", e.get("description", "")) for e in market.get("plugins", []))):
+    if len(text) > 500:
+        errors.append(f"{name}: description is {len(text)} characters; the limit is 500")
 
 
 def frontmatter(path):
