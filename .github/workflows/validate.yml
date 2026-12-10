@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,8 +28,13 @@ jobs:
         run: python tools/validate_plugin.py
       - name: Paths and links
         run: python tools/check_references.py
-      - name: Shared contracts with the ecosystem
-        run: python tools/check_shared_contracts.py --strict
+      - name: Shared contracts with the ecosystem (warning on push, strict on release)
+        run: |
+          if [ "${{ github.event_name }}" = "release" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python tools/check_shared_contracts.py --strict
+          else
+            python tools/check_shared_contracts.py --warn-only
+          fi
       - name: Sensitive data scan
         run: python tools/sanitize_check.py
       - name: Python lint

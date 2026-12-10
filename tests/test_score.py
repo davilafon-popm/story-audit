@@ -115,3 +115,27 @@ def test_catalog_ids_are_unique_and_cited_ids_exist():
             cited |= set(re.findall(r"Q-\d{2}", f.read_text(encoding="utf-8")))
     assert cited <= set(ids), sorted(cited - set(ids))
 
+
+
+def _rec(story, run, findings):
+    return {"record_version": 1, "story": story, "market": "m", "channel": "mobile", "run": run,
+            "criteria_count": 10, "findings": findings}
+
+
+def test_gates(tmp_path):
+    import importlib.util
+    import json
+    import pathlib
+    spec = importlib.util.spec_from_file_location("score", pathlib.Path(__file__).resolve().parents[1] / "scripts" / "score.py")
+    sc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sc)
+    f = {"id": "F1", "check": "Q-08", "criterion": "1", "severity": "blocks", "confidence": "high", "finding": "x"}
+    for i in range(4):
+        dec = [{**f, "id": f"F{j}", "check": f"Q-1{j}", "decision": "accepted"} for j in range(3)]
+        (tmp_path / f"S{i}-1.json").write_text(json.dumps(_rec(f"S-{i}", "1", dec)))
+        (tmp_path / f"S{i}-2.json").write_text(json.dumps(_rec(f"S-{i}", "2", dec)))
+    g = sc.gates(tmp_path)
+    assert g["repeat_pairs"] == 4 and g["gates"]["repeatability"]["ok"]
+    assert g["gates"]["blocking_acceptance"]["value"] == 1.0
+    assert not g["ready_for_active"]  # no decided non-blocking findings yet
+    assert sc.main(["--check", str(tmp_path / "S0-1.json")]) == 0

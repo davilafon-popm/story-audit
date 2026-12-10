@@ -1,6 +1,6 @@
 {
   "name": "story-audit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Audits user stories at three levels — one story, a feature across stories and sprints in one channel, and mobile vs web — against a shared check catalog. Attributes every QA point to one cause and defect code, keeps a QA ledger and audit records, scores with a fixed formula, and turns findings into lessons and a learning brief that the story writer reads first. Part of the story ecosystem with story-forge and story-verify; works alone.",
   "author": {
     "name": "David Dávila"

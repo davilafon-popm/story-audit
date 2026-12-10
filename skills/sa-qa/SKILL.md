@@ -29,7 +29,7 @@ Never rewrite past lines except to update `status`, `category` (with a reason) o
 1. **Since when.** Read the ledger; the start date is the latest `seen`, or the last 14 days for the first run.
 2. **Collect** QA items of the market with `tracker.qa` in the profile (review types, title pattern, bug types, link type): new items and items updated since the start date (new points or replies). Read each item's description, numbered points, labels and replies, and its linked story.
 3. **Attribute** each new or changed point with `qa-classifier` (`reference/qa-attribution.md`), in batches by story: one category **and** one defect code of `reference/ecosystem.md` (development `D-*`, story `S-*`, environment `E-*`), so story-verify and the patterns count the same thing. Points that are `out-of-story-scope` or `unclassified` get no code.
-4. **Write** the ledger lines (append new points; update changed ones).
+4. **Write** the ledger lines (append new points; update changed ones), then run `python -I scripts/schema_check.py qa-ledger <ledger>` and fix any line it reports.
 5. **Flag stories to re-audit:** stories with new `story-gap` or `rule-not-cited` points, or edited after their last audit. In shadow mode, run `sa-story` on them if the user asked for a full run; otherwise list them.
 6. **Report** in the conversation: new QA items and points, attribution counts, stories to re-audit, points still `unclassified`, and QA items without a linked story.
 

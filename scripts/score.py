@@ -7,7 +7,10 @@ Usage:
   python -I score.py RECORD.json [...]          score each audit record
   python -I score.py --compare A.json B.json    repeatability between two runs of a story
   python -I score.py --summary FOLDER           effectiveness over the latest record of each story
+  python -I score.py --check RECORD.json [...]  validate records against reference/schemas
+  python -I score.py --gates FOLDER             calibration gates before leaving shadow mode
 """
+import importlib.util
 import json
 import pathlib
 import sys
@@ -19,6 +22,9 @@ QA_WEIGHT = {"story-gap": 1.0, "rule-not-cited": 0.5}
 QA_CATEGORIES = {"story-gap", "rule-not-cited", "development", "environment", "design",
                  "out-of-story-scope", "content-data", "unclassified"}
 MIN_CRITERIA = 5
+# Calibration gates (reference/scoring.md): all must pass before audit.mode goes from shadow to active.
+GATES = {"repeatability": 0.9, "blocking_acceptance": 0.8, "other_acceptance": 0.7}
+MIN_DECIDED = 10
 
 
 def _counted(findings):
@@ -116,6 +122,38 @@ def summary(folder):
     }
 
 
+def gates(folder):
+    """Repeatability over stories with two or more runs; acceptance of decided findings by severity."""
+    runs = {}
+    for p in sorted(pathlib.Path(folder).rglob("*.json")):
+        rec = json.loads(p.read_text(encoding="utf-8"))
+        if "story" in rec and "findings" in rec:
+            runs.setdefault(rec["story"], []).append(rec)
+    pairs = [compare(r[-2], r[-1]) for r in runs.values() if len(r) >= 2]
+    repeat = round(sum(c["blocking_agreement"] for c in pairs) / len(pairs), 2) if pairs else None
+    latest = [r[-1] for r in runs.values()]
+    decided = [f for r in latest for f in r.get("findings", []) if f.get("decision") in ("accepted", "rejected")]
+
+    def rate(fs):
+        return round(sum(f["decision"] == "accepted" for f in fs) / len(fs), 2) if fs else None
+
+    blocking = [f for f in decided if f.get("severity") == "blocks"]
+    other = [f for f in decided if f.get("severity") != "blocks"]
+    values = {"repeatability": repeat, "blocking_acceptance": rate(blocking), "other_acceptance": rate(other)}
+    result = {k: {"value": v, "min": GATES[k], "ok": v is not None and v >= GATES[k]} for k, v in values.items()}
+    enough = len(pairs) >= 3 and len(decided) >= MIN_DECIDED
+    return {"stories": len(runs), "repeat_pairs": len(pairs), "decided": len(decided), "gates": result,
+            "enough_data": enough, "ready_for_active": enough and all(g["ok"] for g in result.values())}
+
+
+def _schema_check():
+    path = pathlib.Path(__file__).with_name("schema_check.py")
+    spec = importlib.util.spec_from_file_location("schema_check", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def _load(p):
     with open(p, encoding="utf-8") as fh:
         return json.load(fh)
@@ -128,10 +166,14 @@ def main(argv):
         print(json.dumps(compare(_load(argv[1]), _load(argv[2])), ensure_ascii=False))
     elif argv[0] == "--summary" and len(argv) == 2:
         print(json.dumps(summary(argv[1]), ensure_ascii=False))
+    elif argv[0] == "--gates" and len(argv) == 2:
+        print(json.dumps(gates(argv[1]), ensure_ascii=False))
+    elif argv[0] == "--check" and len(argv) >= 2:
+        return _schema_check().main(["audit-record", *argv[1:]])
     else:
         for p in argv:
             print(json.dumps(score(_load(p)), ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    sys.exit(main(sys.argv[1:]))

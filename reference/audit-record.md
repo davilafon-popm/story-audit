@@ -51,5 +51,7 @@ With `audit.mode: shadow` (recommended until the auditor is calibrated):
 ## Uses
 
 - `scripts/score.py` computes `score` from the record's findings.
+- `scripts/score.py --check <files>` validates records against `reference/schemas/audit-record.schema.json` (and `scripts/schema_check.py qa-ledger <ledger>` the QA ledger); run it before scoring.
+- `scripts/score.py --gates <folder>` gives the calibration gates of `reference/scoring.md`.
 - `scripts/score.py --compare A.json B.json` measures repeatability between two runs of the same story.
 - `scripts/score.py --summary <folder>` gives effectiveness per feature and sprint: QA points due to stories, stories passing, open blocking findings, and the share of findings the Product Owner accepted (calibration).

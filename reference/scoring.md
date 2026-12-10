@@ -38,4 +38,14 @@ The loop works when `qa_due_to_stories` falls sprint after sprint and `acceptanc
 
 ## Calibration
 
-The Product Owner's accept/reject decisions live in the records (`decision`). A rejected finding that was clearly wrong becomes a case in `evals/` (story text + expected result) so later versions do not repeat it.
+The Product Owner's accept/reject decisions live in the records (`decision`).
+
+`score.py --gates <records folder>` decides when `audit.mode` can go from `shadow` to `active`. All three gates must pass, with at least 3 stories audited twice and 10 decided findings:
+
+| Gate | Minimum | Measured on |
+| --- | --- | --- |
+| repeatability | 0.90 | mean blocking agreement between the last two runs of each story |
+| blocking_acceptance | 0.80 | accepted share of decided blocking findings (latest record per story) |
+| other_acceptance | 0.70 | accepted share of other decided findings |
+
+`ready_for_active: true` is a recommendation; the Product Owner changes the mode. A rejected finding that was clearly wrong becomes a case in `evals/` (story text + expected result) so later versions do not repeat it.

@@ -16,6 +16,7 @@ You classify; you do not fix.
 - Use the categories, evidence rules and output format of `reference/qa-attribution.md` — exactly one category per point.
 - When an active rule covers the behavior and the story does not cite it, the category is `rule-not-cited`, not `development` nor `story-gap`.
 - When QA expected something the story leaves out of scope, the category is `out-of-story-scope`.
+- When the package has a verification record: a QA point on a criterion that story-verify saw `fails` (clear criterion, app does otherwise) supports `development`; one on a criterion it marked `not-verifiable` or `ambiguous` supports `story-gap`. Cite the record as evidence.
 - Also give each point one defect code from the taxonomy of `reference/ecosystem.md` (`defect_type`), consistent with the category: `development` → `D-*`, `story-gap` and `rule-not-cited` → `S-*`, `environment` and `content-data` → `E-*`; none for `out-of-story-scope` and `unclassified`.
 - Labels from QA or developers are evidence, not verdicts.
 - Confidence as defined in `reference/check-catalog.md`.

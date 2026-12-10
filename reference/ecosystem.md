@@ -89,7 +89,7 @@ Rules:
 
 - At most ~40 rows; only `approved` lessons and `confirmed`, `reported` or `recurring` patterns. Candidates are counted, not listed.
 - Each row is one actionable sentence for the writer, with no ticket keys or people.
-- Regenerate it after every Product Owner decision on lessons or patterns. A writer that finds the brief older than the registry it summarizes says so once and reads the registry.
+- Build it with the `build_brief.py` script that story-audit and story-verify ship (identical in both), never by hand, so every member writes the same file. Regenerate it after every Product Owner decision on lessons or patterns. A writer that finds the brief older than the registry it summarizes says so once and reads the registry.
 
 ## Handoffs
 

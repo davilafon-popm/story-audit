@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "verification-record.schema.json",
+  "title": "story-verify record",
+  "type": "object",
+  "required": [
+    "record_version",
+    "story",
+    "market",
+    "run",
+    "app",
+    "criteria"
+  ],
+  "properties": {
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "story": {
+      "type": "string",
+      "minLength": 1
+    },
+    "market": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "epic": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sprint": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "run": {
+      "type": "string"
+    },
+    "story_updated": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "id",
+        "version"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "qa",
+            "uat",
+            "dev",
+            "staging"
+          ]
+        }
+      }
+    },
+    "device": {
+      "type": "object"
+    },
+    "language": {
+      "type": "string"
+    },
+    "plan_approved": {
+      "type": "boolean"
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "n",
+          "result"
+        ],
+        "properties": {
+          "n": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "observed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "passes",
+              "fails",
+              "partial",
+              "blocked",
+              "not-verifiable",
+              "ambiguous"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "defect_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^([DSE]-[A-Z][A-Z0-9-]*)?$"
+          },
+          "owner": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "development",
+              "product-owner",
+              "environment",
+              "",
+              null
+            ]
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "other_observations": {
+      "type": "array"
+    },
+    "stop_actions_reached": {
+      "type": "array"
+    },
+    "user_steps": {
+      "type": "array"
+    }
+  }
+}

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-09
+
+Integrity, speed and calibration.
+
+- `scripts/build_brief.py` (shared with story-verify) builds the learning brief from the registries; `sa-findings` calls it instead of writing the brief by hand.
+- JSON schemas for the audit record, the QA ledger and the verification record (`reference/schemas/`), checked by `scripts/schema_check.py` (shared) and `score.py --check`; `sa-qa` validates the ledger after every intake.
+- `score.py --gates` gives the calibration gates (repeatability ≥ 0.90, blocking acceptance ≥ 0.80, other ≥ 0.70) to leave shadow mode.
+- `qa-classifier` uses story-verify records as evidence (`fails` → development; `not-verifiable`/`ambiguous` → story gap); the audit package includes the latest verification and a knowledge-base cache.
+- `tools/release.py` (shared) runs every check, builds a deterministic `.plugin` and creates the release. CI warns about shared-contract differences on push and is strict on releases.
+
 ## 0.3.0 — 2026-12-09
 
 The story ecosystem.
