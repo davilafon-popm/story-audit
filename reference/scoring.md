@@ -36,6 +36,8 @@ Readiness gate: blocking agreement ≥ 0.9 and QA agreement ≥ 0.9 on five stor
 
 The loop works when `qa_due_to_stories` falls sprint after sprint and `acceptance_rate` stays high.
 
+`score.py --trend <records folder> [--by sprint|epic] [--html trend.html]` gives the same measures per sprint or epic (records carry the optional `sprint` and `epic` fields) and, with `--html`, a self-contained page with the chart of mean score and share of QA points due to stories. Publish it to the wiki only in active mode.
+
 ## Calibration
 
 The Product Owner's accept/reject decisions live in the records (`decision`).

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 — 2026-12-21
+
+- `score.py --trend <records> [--by sprint|epic] [--html trend.html]`: effectiveness per sprint or epic and a self-contained chart page (mean score and share of QA points due to stories). Audit records accept the optional `epic` and `sprint` fields.
+
 ## 0.4.0 — 2026-12-09
 
 Integrity, speed and calibration.

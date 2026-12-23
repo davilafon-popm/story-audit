@@ -139,3 +139,23 @@ def test_gates(tmp_path):
     assert g["gates"]["blocking_acceptance"]["value"] == 1.0
     assert not g["ready_for_active"]  # no decided non-blocking findings yet
     assert sc.main(["--check", str(tmp_path / "S0-1.json")]) == 0
+
+
+def test_trend_groups_by_sprint(tmp_path):
+    import importlib.util
+    import json
+    import pathlib
+    spec = importlib.util.spec_from_file_location("score", pathlib.Path(__file__).resolve().parents[1] / "scripts" / "score.py")
+    sc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sc)
+    f = {"id": "F1", "check": "Q-08", "criterion": "1", "severity": "blocks", "confidence": "high", "finding": "x"}
+    for i, sprint in enumerate(["Sprint 26", "Sprint 26", "Sprint 27"]):
+        rec = {**_rec(f"S-{i}", "1", [f] if i == 0 else []), "sprint": sprint,
+               "qa": [{"qa_item": "Q-1", "point": 1, "category": "story-gap" if i == 0 else "development"}]}
+        (tmp_path / f"S{i}.json").write_text(json.dumps(rec))
+    t = sc.trend(tmp_path)
+    assert [r["sprint"] for r in t["rows"]] == ["Sprint 26", "Sprint 27"]
+    assert t["rows"][0]["stories"] == 2 and t["rows"][0]["qa_due_to_stories"] == 0.5
+    assert t["rows"][1]["qa_due_to_stories"] == 0.0
+    html = sc.trend_html(t)
+    assert html.startswith("<!DOCTYPE html>") and "<svg" in html

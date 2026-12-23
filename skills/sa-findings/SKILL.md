@@ -34,6 +34,6 @@ Propose retiring lessons covered by a newer rule or no longer valid; apply with 
 From a correction log, a retro output or a list of QA reviews: extract lessons, run Add candidates. Lessons the Product Owner already approved elsewhere can enter as `approved` with that decision's date.
 
 **Effectiveness**
-Run `python -I scripts/score.py --summary <records folder>` (`reference/scoring.md`) and compare with the previous summary: QA points due to stories, stories passing, open blocking causes, acceptance rate; say whether the trend improves.
+Run `python -I scripts/score.py --summary <records folder>` (`reference/scoring.md`) and compare with the previous summary: QA points due to stories, stories passing, open blocking causes, acceptance rate; say whether the trend improves. For the trend per sprint or epic, run `python -I scripts/score.py --trend <records folder> --html <records folder>/trend.html` and share the page.
 
 Write to the registry with the rules in `reference/findings-format.md` (read first, keep other rows, append, never renumber). If `ai_mentions_allowed` is false, nothing written mentions Claude or AI tools.

@@ -73,7 +73,7 @@ Lesson lifecycle with "applies when" and promotion ([prd-agents-framework](https
 skills/           sa-audit, sa-story, sa-feature, sa-channels, sa-qa, sa-findings
 agents/           audit-collector, story-auditor, qa-classifier
 reference/        check catalog, QA attribution, audit package and record, scoring, profile, report
-scripts/score.py  score, --compare (repeatability), --summary (effectiveness), --gates (calibration), --check (schema)
+scripts/score.py  score, --compare (repeatability), --summary (effectiveness), --gates (calibration), --check (schema), --trend (per sprint or epic, with a chart page)
 scripts/schema_check.py  validates records and the QA ledger against reference/schemas (shared with story-verify)
 scripts/build_brief.py  builds the learning brief from the registries (shared with story-verify)
 templates/        minimal profile and findings registry

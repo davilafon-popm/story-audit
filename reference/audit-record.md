@@ -18,6 +18,7 @@ Without a location, save the record next to the report and tell the user once th
 {
   "record_version": 1,
   "story": "ABC-480", "market": "main", "channel": "mobile",
+  "epic": "ABC-10", "sprint": "Sprint 27",
   "run": "2026-12-05-1", "level": "story",
   "mode": "shadow",
   "story_updated": "2026-12-01T15:18:41-06:00",
@@ -37,6 +38,7 @@ Without a location, save the record next to the report and tell the user once th
 }
 ```
 
+- `epic` and `sprint` (optional, from the tracker) group records for `score.py --trend`.
 - `root_cause`: findings with the same cause share an ID (three image problems caused by one copied block are one cause).
 - `decision`: `accepted`, `rejected` or `null` (pending) — filled when the Product Owner reviews the audit.
 - `story_updated`: the ticket's last update; a feature run skips stories whose `story_updated` did not change since their last record (incremental audit).
